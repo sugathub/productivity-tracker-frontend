@@ -1,44 +1,53 @@
-// components/layout/Sidebar.jsx
+import {
+  LayoutDashboard,
+  History,
+  ChartColumn,
+  LogOut,
+} from "lucide-react";
 
-import { LayoutDashboard, History, BarChart3, LogOut } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
-export default function Sidebar() {
+const menu = [
+  { name: "Dashboard", path: "/", icon: LayoutDashboard },
+  { name: "History", path: "/history", icon: History },
+  { name: "Analytics", path: "/analytics", icon: ChartColumn },
+];
+
+const Sidebar = () => {
   return (
-    <div className="w-64 bg-[#111827] border-r border-gray-800 p-5 flex flex-col">
-
-      {/* Logo */}
-      <h1 className="text-xl font-bold mb-8 tracking-wide">
-        ⚡ Tracker
-      </h1>
-
-      {/* Navigation */}
+    <div className="w-64 h-screen bg-gray-900 text-white p-4 flex flex-col justify-between">
+      
+      {/* MENU */}
       <nav className="flex flex-col gap-2">
+        {menu.map((item, i) => {
+          const Icon = item.icon;
 
-        <button className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-800 transition">
-          <LayoutDashboard size={18} />
-          Dashboard
-        </button>
-
-        <button className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-800 transition">
-          <History size={18} />
-          History
-        </button>
-
-        <button className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-800 transition">
-          <BarChart3 size={18} />
-          Analytics
-        </button>
-
+          return (
+            <NavLink
+              key={i}
+              to={item.path}
+              className={({ isActive }) =>
+                `flex items-center gap-3 p-2 rounded transition ${
+                  isActive
+                    ? "bg-gray-800 text-indigo-400"
+                    : "hover:bg-gray-800"
+                }`
+              }
+            >
+              <Icon size={18} />
+              <span>{item.name}</span>
+            </NavLink>
+          );
+        })}
       </nav>
 
-      {/* Bottom */}
-      <div className="mt-auto">
-        <button className="flex items-center gap-2 text-red-400 hover:text-red-500">
-          <LogOut size={18} />
-          Logout
-        </button>
-      </div>
-
+      {/* LOGOUT */}
+      <button className="flex items-center gap-3 p-2 hover:bg-gray-800 rounded">
+        <LogOut size={18} />
+        <span>Logout</span>
+      </button>
     </div>
   );
-}
+};
+
+export default Sidebar;
